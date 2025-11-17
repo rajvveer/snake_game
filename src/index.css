@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght:400;500;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border m-0 p-0;
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-full overflow-x-hidden;
+    background: #050816;
+  }
+
+  body {
+    @apply font-orbitron;
+    background: radial-gradient(ellipse at top, #0f1729 0%, #050816 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .btn-ripple::before {
+    content: '';
+    @apply absolute top-1/2 left-1/2 w-0 h-0 rounded-full bg-white/20 -translate-x-1/2 -translate-y-1/2 transition-all duration-500;
+  }
+
+  .btn-ripple:hover::before {
+    @apply w-[300px] h-[300px];
+  }
+}
